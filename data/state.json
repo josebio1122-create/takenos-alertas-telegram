@@ -1,6 +1,6 @@
 {
-  "last_update_id": 0,
-  "was_above": false,
-  "page_hash": "",
-  "baseline_set": false
+  "was_above_threshold": false,
+  "last_rate": null,
+  "last_checked_utc": null,
+  "last_alert_utc": null
 }
