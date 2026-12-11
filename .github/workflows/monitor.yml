@@ -36,7 +36,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          THRESHOLD_BOB: "2.00"
+          THRESHOLD_BOB: "2.05"
         run: python src/bot.py
 
       - name: Guardar estado de alertas
