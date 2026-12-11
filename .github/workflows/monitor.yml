@@ -1,4 +1,4 @@
-name: Alerta Takenos
+name: Radar Takenos
 
 on:
   schedule:
@@ -9,23 +9,22 @@ permissions:
   contents: write
 
 concurrency:
-  group: alerta-takenos
+  group: radar-takenos
   cancel-in-progress: false
 
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 10
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Preparar Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
 
       - name: Instalar dependencias
         run: |
@@ -33,19 +32,19 @@ jobs:
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 
-      - name: Revisar Takenos y notificar Telegram
+      - name: Revisar cotización de Takenos
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          RATE_THRESHOLD: "2.05"
+          THRESHOLD_BOB: "2.05"
         run: python src/bot.py
 
-      - name: Guardar estado anti-duplicados
+      - name: Guardar estado de alertas
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/state.json
           if ! git diff --cached --quiet; then
-            git commit -m "Actualizar estado del monitor"
+            git commit -m "Actualizar estado de Radar Takenos"
             git push
           fi
