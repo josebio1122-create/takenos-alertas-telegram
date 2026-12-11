@@ -46,5 +46,6 @@ jobs:
           git add data/state.json
           if ! git diff --cached --quiet; then
             git commit -m "Actualizar estado de Radar Takenos"
+            git pull --rebase origin main
             git push
           fi
